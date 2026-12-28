@@ -1,0 +1,4 @@
+__pycache__/
+tests/ext_test/
+tests/preview_*.svg
+kisisel.json
