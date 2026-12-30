@@ -29,6 +29,7 @@ def load_source():
             source = source.replace(marker, replacement, 1)
         source = source.replace('    def run(self):', part + '\n    def run(self):', 1)
     scope = {"__name__": "house_test"}
+    if len(sys.argv) > 1: scope["__file__"] = str(Path(sys.argv[1]).resolve())
     exec(compile(source, "house-test-target.pyw", "exec"), scope)
     return scope
 

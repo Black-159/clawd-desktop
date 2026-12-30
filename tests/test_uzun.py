@@ -36,7 +36,7 @@ with app(live=True, stored={"level": 5, "pet_cat": "Boncuk"}, **over) as (m, g, 
         if n % 5 == 0: p.root.update()
         if n % 4000 == 0: hour[0] = rnd.choice((2, 7, 8, 13, 17, 18, 19, 20, 22, 23))
         if n % 250 == 0:  # kısa bekleyişlerle bütün yenileri sık sık dene
-            for k in ("v11_bail_next", "v11_leave_next", "v12_mouse_next", "v12_curio_next", "v12_find_next", "v12_inspect_next", "v13_skate_next", "v13_wipe_next", "v14_rub_next", "v14_petcat_next", "v14_buddy_next", "v14_chase_next", "v6_window_next"):
+            for k in ("v15_gift_next", "v15_belly_next", "v15_story_at", "v11_bail_next", "v11_leave_next", "v12_mouse_next", "v12_curio_next", "v12_find_next", "v12_inspect_next", "v13_skate_next", "v13_wipe_next", "v14_rub_next", "v14_petcat_next", "v14_buddy_next", "v14_chase_next", "v6_window_next"):
                 setattr(p, k, min(getattr(p, k), p.t + rnd.uniform(0, 12)))
             p.options["energy"] = max(p.options["energy"], 30.); p.options["v12_trust"] = rnd.choice((10., 50., 90.)) if rnd.random() < .1 else p.options["v12_trust"]
             ev = rnd.random()
@@ -64,7 +64,7 @@ with app(live=True, stored={"level": 5, "pet_cat": "Boncuk"}, **over) as (m, g, 
         if p.extras_focus and n % 2500 == 0: p.extras_cancel_focus()
         if p.v8_sign and n % 2500 == 0: p.v8_done()
         s = p.state; hours[s] += 1
-        for k, v in (("skid", p.v11_skid), ("turn", p.v11_turn), ("left", p.v11_left), ("wait", p.v12_mouse_mode == "wait"), ("nap", p.v12_mouse_mode == "nap"), ("insp", p.v12_inspect), ("skate", p.v13_skate), ("wipe", p.v13_wipe), ("pose:" + p.v13_sleep_pose, p.v13_sleep_pose), ("desc:" + (p.v13_desc or {}).get("k", ""), p.v13_desc), ("chase", p.v10_show and p.v10_show["k"] == "catchase"), (("quiet:" + p.v14_quiet["k"]) if p.v14_quiet else "", p.v14_quiet), ("fener", p.v14_night_lantern()), ("golge", p.v14_evening_shadow_k())):
+        for k, v in (("hediye", p.v15_gift), ("hikaye", p.v15_seq), ("karin", p.v5_gesture == "karin"), ("sakin", p.v15_work), ("skid", p.v11_skid), ("turn", p.v11_turn), ("left", p.v11_left), ("wait", p.v12_mouse_mode == "wait"), ("nap", p.v12_mouse_mode == "nap"), ("insp", p.v12_inspect), ("skate", p.v13_skate), ("wipe", p.v13_wipe), ("pose:" + p.v13_sleep_pose, p.v13_sleep_pose), ("desc:" + (p.v13_desc or {}).get("k", ""), p.v13_desc), ("chase", p.v10_show and p.v10_show["k"] == "catchase"), (("quiet:" + p.v14_quiet["k"]) if p.v14_quiet else "", p.v14_quiet), ("fener", p.v14_night_lantern()), ("golge", p.v14_evening_shadow_k())):
             if v: seen[k] += 1
         if s != stuck[0]: stuck = [s, p.t]
         limit = {"descend": 14, "hang": 5, "fly": 25, "cross": 30, "land": 5, "climb": 40, "approach": 40}.get(s, 1e9)
@@ -72,7 +72,7 @@ with app(live=True, stored={"level": 5, "pet_cat": "Boncuk"}, **over) as (m, g, 
         tilt = tilt + .04 if s in ("idle", "sit") and p.on_ground() and abs(p.rot) > .02 and not p.total_on_stage() and not p.v7_woozy_until and not p.v11_skid else 0
         assert tilt < 6, ("eğik kaldı", p.rot, s)
         if n % 25 == 0:
-            for k, on in (("esya", p.v11_left), ("kedi_kov", p.v10_show and p.v10_show["k"] == "catchase")):
+            for k, on in (("esya", p.v11_left), ("hediye", p.v15_gift), ("kedi_kov", p.v10_show and p.v10_show["k"] == "catchase")):
                 row = p.v6_windows.get(k) if hasattr(p, "v6_windows") else None
                 if row and row[0].winfo_viewable() and not on:
                     seen["artik:" + k] += 1; assert seen["artik:" + k] < 4, ("pencere kaldı", k, s)

@@ -14,6 +14,7 @@ Windows masaüstünde kendi başına yaşayan bir piksel maskot. Yürür, kod ya
 
 - **Kendi hayatı var:** Gezer, kitap okur, kamp kurar, kaykaya biner. Alışkanlıkları zamanla değişir.
 - **Sana tepki verir:** Editörde yazarken o da laptopunu açar. Bilgisayar boşta kalınca uyur. Nazik davrandıkça sana alışır.
+- **Ona alışkanlık öğretebilirsin:** Bir şey yaparken okşarsan onu daha sık yapar. Güveni arttıkça karnını açar, sana cebinden hediye bırakır. Uzun süre ilgilenmezsen güveni azalır.
 - **Fırlatabilirsin:** Yüksekten bırakırsan paraşüt açar, aşağı fırlatırsan jetpack'ini çalıştırır.
 - **Evi ve arkadaşları:** Büyüyen bir ev, bir kedi ve Mini Codex adlı robot.
 - **İşe de yarar:** Pomodoro, hatırlatma, pil ve disk uyarısı. Haberleri ses çıkarmadan, küçük bir tabelayla verir.
@@ -64,7 +65,7 @@ Codex için de aynı yöntem geçerli: `codex-basla`, `codex-bitti`, `codex-onay
 
 ## Gizlilik
 
-- Hangi tuşa bastığını okumaz. Yalnızca editör öndeyken klavyenin kullanıldığını fark eder.
+- Hangi tuşa bastığını okumaz. Editör öndeyken klavyenin kullanıldığını, bir de son girişin zamanını fark eder; yazıyorsan sakinleşir.
 - Pencerelerin yerine ve öndeki programın adına bakar. Başlığını okuduğu tek pencere Spotify'dır: şarkının değiştiğini anlamak için. Şarkı adını kaydetmez.
 - İndirme bitince haber vermek için İndirilenler klasöründeki dosya adlarına ve tarihlerine bakar. Dosyaları açmaz, adlarını kaydetmez.
 - İnternete yalnızca konum yazdıysan bağlanır: o konumu hava durumu için [Open-Meteo](https://open-meteo.com)'ya gönderir.
@@ -75,9 +76,12 @@ Codex için de aynı yöntem geçerli: `codex-basla`, `codex-bitti`, `codex-onay
 | Dosya | İçinde ne var |
 |---|---|
 | `clawd/Clawd.pyw` | Başlatıcı |
-| `clawd/clawd_govde.py` | Bütün davranışlar ve çizimler. Resim dosyası yok, pikseller kodla çizilir |
+| `clawd/clawd_govde.py` | Parçaları tek Clawd'da birleştirir |
+| `clawd/clawd_parcalar/` | Davranışlar ve çizimler, konusuna göre ayrı dosyalar. Resim dosyası yok, pikseller kodla çizilir |
 | `vscode-extension/` | VS Code eklentisi |
 | `tests/` | Testler: `python tests/calistir.py` |
+
+Yeni parça eklemek için dosyayı `clawd_parcalar/` içine koy, adını `PARCALAR` listesine, sınıfını `class Clawd(...)` listesine ekle. Parçalar aynı ad alanını paylaşır, içlerinde `import` gerekmez. `python tests/test_denetim.py` çakışan ya da tanımsız adları bulur.
 
 ## Lisans
 

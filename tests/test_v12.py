@@ -43,8 +43,9 @@ with patch.object(time, "time", lambda: wall[0]), patch.object(time, "localtime"
     for _ in range(30):
         p.v7_pet_next = 0; p.v7_pet()
     assert o["v12_trust"] == 70.0 and o["v12_trust_day"]["up"] == 20.0, (o["v12_trust"], o["v12_trust_day"])
-    # A full petting day does not freeze the other way: he can still be startled and upset
-    p.v7_startle(1); after_s = o["v12_trust"]; assert after_s == 69.7
+    # A full petting day does not freeze the other way: he can still be upset. A startle or a hard throw costs nothing
+    p.v7_startle(1); assert o["v12_trust"] == 70.0; after_s = 70.0
+    p.state, p.y, p.v7_flight = "idle", p.ground, {"bumps": 3, "speed": 3000}; p.v7_throw_step(.03); assert p.v7_woozy_until and o["v12_trust"] == 70.0; p.v7_woozy_until = 0
     p.v7_upset(); assert o["v12_trust"] < after_s
     for _ in range(30):
         p.v7_upset()
@@ -58,8 +59,9 @@ with patch.object(time, "time", lambda: wall[0]), patch.object(time, "localtime"
     wall[0] += 86400; o["v12_trust"] = 20.0; o["v12_trust_day"] = {"d": "", "up": 0.0, "down": 0.0}
     ready(p); p.v7_pet(); assert o["v12_trust"] > 20.0
 
-    # Everyday startles are made up for by calm time; an upset starts the count again; calm alone stops at 60
-    wall[0] += 86400; o["v12_trust"] = 50.0; ready(p); p.v7_startle(1); low = o["v12_trust"]; assert 49.5 < low < 50
+    # Calm time heals slowly up to 60, not while upset and not while forgotten
+    wall[0] += 86400; o["v12_trust"] = 50.0
+    ready(p); o["v15_alone"] = 5 * 3600.; p.v12_calm_sec = 1199; p.v12_second = 0; p.v12_step(.033); assert o["v12_trust"] == 50.0 and p.v12_calm_sec == 0; o["v15_alone"] = 0.0
     ready(p); p.v12_calm_sec = 1199; p.v12_second = 0; p.v12_step(.033); assert o["v12_trust"] > 50.0
     ready(p); p.v12_calm_sec = 1199; p.v12_second = 0; p.v7_upset_until = p.t + 9; p.v12_step(.033); assert p.v12_calm_sec == 0
     ready(p); o["v12_trust"] = 60.0; p.v12_calm_sec = 1199; p.v12_second = 0; p.v12_step(.033); assert o["v12_trust"] == 60.0

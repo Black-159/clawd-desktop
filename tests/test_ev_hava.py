@@ -492,7 +492,7 @@ def test_all_scenes_solo_fallbacks_and_guards():
                     p.ag_end_scene()
 
                     # #11 Fake pixel cursor heist (visual only, no SetCursorPos in source)
-                    src = APP.with_name("clawd_govde.py").read_text(encoding="utf-8-sig")
+                    src = "".join(f.read_text(encoding="utf-8-sig") for f in (APP.with_name("clawd_govde.py"), *APP.with_name("clawd_parcalar").glob("*.py"))); assert "def ag_start_scene" in src
                     assert "SetCursorPos" not in src and "SendInput" not in src
                     assert p.ag_start_scene("cursor_heist", manual=True)
                     x0 = p.x
